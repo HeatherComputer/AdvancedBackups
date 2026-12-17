@@ -58,6 +58,14 @@ public class AdvancedBackups
         infoLogger = LOGGER::info;
         warningLogger = LOGGER::warn;
         errorLogger =  LOGGER::error;
+
+        ABCore.disableSaving = AdvancedBackups::disableSaving;
+        ABCore.enableSaving = AdvancedBackups::enableSaving;
+        ABCore.saveOnce = AdvancedBackups::saveOnce;
+
+        ABCore.infoLogger = infoLogger;
+        ABCore.warningLogger = warningLogger;
+        ABCore.errorLogger = errorLogger;
     }
 
 
@@ -85,14 +93,6 @@ public class AdvancedBackups
         // the extra ./ is because some of the code in core calls a getParent as it was required when devving in my forge 1.18 instance, but versions earlier than 1.16 do not have this requirement
 
         server = event.getServer();
-
-        ABCore.disableSaving = AdvancedBackups::disableSaving;
-        ABCore.enableSaving = AdvancedBackups::enableSaving;
-        ABCore.saveOnce = AdvancedBackups::saveOnce;
-
-        ABCore.infoLogger = infoLogger;
-        ABCore.warningLogger = warningLogger;
-        ABCore.errorLogger = errorLogger;
 
         ABCore.resetActivity = AdvancedBackups::resetActivity;
 
